@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Цифровая трансформация — под масштаб вашего бизнеса (команда)</title>
+<meta name="description" content="Программы цифровой трансформации под размер бизнеса: крупный, средний, малый. Выберите свой сегмент — НИР, ТЗ по ГОСТ/ISO, архитектура и разработка под инженерным контролем.">
+<style>
+  :root{
+    --bg:#ffffff; --ink:#13233b; --muted:#5b6b82; --line:#e6ecf3;
+    --primary:#1f4e8c; --primary-dark:#163a68; --soft:#f3f7fc; --soft2:#eef4fb;
+    --accent:#ff7a18; --accent-dark:#e96a08; --ok:#0fa36b; --no:#d9534f;
+    --radius:16px; --shadow:0 10px 30px rgba(20,40,70,.08); --maxw:1080px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{line-height:1.2;margin:0 0 .4em}
+  h1{font-size:clamp(1.9rem,4.4vw,3.1rem);font-weight:800;letter-spacing:-.02em}
+  h2{font-size:clamp(1.4rem,3vw,2.05rem);font-weight:800;letter-spacing:-.01em}
+  h3{font-size:1.12rem;font-weight:700}
+  p{margin:0 0 1rem}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .btn{display:inline-flex;align-items:center;gap:.5em;background:var(--accent);color:#fff;font-weight:700;
+    text-decoration:none;padding:.95em 1.6em;border-radius:999px;border:0;cursor:pointer;font-size:1.03rem;
+    box-shadow:0 8px 20px rgba(255,122,24,.32);transition:transform .15s ease,background .15s ease}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-2px)}
+  .btn-ghost{background:transparent;color:var(--primary);box-shadow:none;border:2px solid var(--primary)}
+  .btn-ghost:hover{background:var(--primary);color:#fff}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;letter-spacing:-.01em;font-size:1.05rem}
+  .brand b{color:var(--primary)}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .langs{font-size:.85rem;font-weight:700}
+  .langs a{color:var(--muted);text-decoration:none}
+  .langs a.on{color:var(--primary)}
+  .nav .btn{padding:.6em 1.1em;font-size:.92rem}
+  .nav-cta{white-space:nowrap}
+
+  .hero{background:linear-gradient(160deg,#f3f7fc 0%,#eaf1fb 60%,#ffffff 100%);padding:clamp(48px,7vw,92px) 0}
+  .hero .badge{display:inline-block;background:#e4eefc;color:var(--primary);font-weight:700;font-size:.82rem;
+    padding:.4em .9em;border-radius:999px;margin-bottom:18px}
+  .hero p.lead{font-size:clamp(1.05rem,1.7vw,1.28rem);color:var(--muted);max-width:56ch}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px;align-items:center}
+  .trust{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:.9rem}
+  .trust span{display:inline-flex;gap:.4em;align-items:center}
+  .trust b{color:var(--primary)}
+
+  section{padding:clamp(46px,6vw,78px) 0}
+  .section-soft{background:var(--soft)}
+  .eyebrow{color:var(--accent-dark);font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;margin-bottom:.5rem}
+  .lead-narrow{max-width:64ch;color:var(--muted);font-size:1.06rem}
+
+  .segs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+  @media(max-width:840px){.segs{grid-template-columns:1fr}}
+  a.seg{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  a.seg:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(20,40,70,.14);border-color:#c9d9ee}
+  .seg .tag{font-weight:800;color:#fff;background:var(--primary);align-self:flex-start;border-radius:999px;
+    padding:.28em .9em;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+  .seg h3{font-size:1.4rem;margin:.55em 0 .3em}
+  .seg p{color:var(--muted);flex:1;margin:0 0 .8rem;font-size:.99rem}
+  .seg .meta{color:var(--ink);font-size:.9rem;margin:0 0 1rem}
+  .seg .meta b{color:var(--primary)}
+  .seg .go{margin-top:auto;font-weight:800;color:var(--accent-dark);display:inline-flex;gap:.4em;align-items:center}
+
+  .why{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
+  @media(max-width:560px){.why{grid-template-columns:1fr}}
+  .why li{display:flex;gap:10px;align-items:flex-start;color:var(--muted)}
+  .why li::before{content:"✓";color:var(--ok);font-weight:800;flex:0 0 auto;margin-top:1px}
+
+  .band{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:#fff;border-radius:24px;
+    padding:clamp(28px,4vw,46px);box-shadow:var(--shadow)}
+  .band h2{color:#fff}.band p{color:#dbe7f7}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat .n{font-size:clamp(1.5rem,3vw,2rem);font-weight:800}
+  .stat .l{color:#cfe0f6;font-size:.9rem}
+
+  .final{text-align:center}
+  .final .box{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:clamp(32px,5vw,56px)}
+  .contacts{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:18px;color:var(--muted);font-size:.97rem}
+  .contacts span{display:inline-flex;gap:.4em;align-items:center}
+
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.88rem}
+  .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><b>Цифровая трансформация</b> · команда · выбор сегмента</div>
+    <div class="nav-right">
+      <a href="#segments" class="btn nav-cta">Выбрать сегмент</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="badge">Программа под масштаб бизнеса · НИР + разработка</span>
+    <h1>Цифровая трансформация —<br>под масштаб вашего бизнеса</h1>
+    <p class="lead">От стратегии и НИР до работающих систем — единый инженерный конвейер по ГОСТ/ISO с измеримым ускорением сроков. Подход настраивается под ваш размер: от программы «под ключ» для крупного бизнеса до быстрого старта на готовых решениях для малого.</p>
+    <div class="hero-cta">
+      <a href="#segments" class="btn">Выбрать свой сегмент</a>
+      <a href="#common" class="btn btn-ghost">Что общего у программ</a>
+    </div>
+    <div class="trust">
+      <span><b>✓</b> 40 лет в ИТ · ~25 в ИКТ</span>
+      <span><b>✓</b> Agile · BDD (сертификация)</span>
+      <span><b>✓</b> ГОСТ 34.602-2020</span>
+      <span><b>✓</b> ISO/IEC/IEEE 29148</span>
+      <span><b>✓</b> Трассируемость «исследование → требование → код»</span>
+    </div>
+  </div>
+</section>
+
+<section id="segments">
+  <div class="wrap">
+    <div class="eyebrow">Выберите масштаб</div>
+    <h2>Три программы — под ваш размер бизнеса</h2>
+    <p class="lead-narrow">Оффер один, глубина и бюджет — разные. Выберите сегмент, который вам ближе, и перейдите на его лендинг.</p>
+    <div class="segs">
+
+      <a class="seg" href="large/">
+        <span class="tag">Крупный бизнес</span>
+        <h3>Программа ЦТ «под ключ»</h3>
+        <p>Полный конвейер: диагностика → НИР → анализ AS-IS → ТЗ → архитектура TO-BE → разработка → приёмка. Для унаследованных систем и госинтеграций.</p>
+        <p class="meta"><b>Ориентир:</b> от ₸1,5 млн (диагностика) до программы «под ключ»</p>
+        <span class="go">Открыть лендинг →</span>
+      </a>
+
+      <a class="seg" href="medium/">
+        <span class="tag">Средний бизнес</span>
+        <h3>Тот же конвейер, компактнее</h3>
+        <p>Инженерная методология крупных проектов в облегчённом объёме — быстрее и дешевле. Любой набор этапов под задачу, без лишней тяжести.</p>
+        <p class="meta"><b>Ориентир:</b> консалтинг + ТЗ, разработка по выбору</p>
+        <span class="go">Открыть лендинг →</span>
+      </a>
+
+      <a class="seg" href="small/">
+        <span class="tag">Малый бизнес</span>
+        <h3>Быстрый цифровой старт</h3>
+        <p>Готовые проверенные решения (CRM, касса, оплата, сайт, боты) + лёгкая автоматизация. Разработка — только если готового действительно нет.</p>
+        <p class="meta"><b>Ориентир:</b> от ₸150 тыс. · дни–недели</p>
+        <span class="go">Открыть лендинг →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="common" class="section-soft">
+  <div class="wrap">
+    <div class="eyebrow">Что общего</div>
+    <h2>Один инженерный подход во всех сегментах</h2>
+    <p class="lead-narrow">Меняются глубина, сроки и бюджет — но не принципы. В каждом сегменте работает одна методология и один исполнитель.</p>
+    <ul class="why">
+      <li>Данные и аналитика: модель и качество данных на анализе, дашборды и отчётность на разработке — практика расширяется в сторону ML / Data Science.</li>
+      <li>Команда с распределением ролей — устойчивость, взаимная проверка и параллельная работа над этапами.</li>
+      <li>Методология «спецификация как единый чертёж»: техзадание — единый источник истины, по которому строят и принимают систему.</li>
+      <li>Стандарты и трассируемость: ГОСТ 34.602-2020 / ISO/IEC/IEEE 29148, каждое требование прослеживаемо до источника.</li>
+      <li>Инженерная дисциплина, а не «текст от нейросети»; ИИ-инструменты — под контролем, как ускоритель.</li>
+      <li>Прозрачное разделение «что есть» и «что менять»; передача воспроизводимой методологии, а не зависимость от подрядчика.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="band">
+      <div class="eyebrow" style="color:#ffd9b8">Доказательство · обезличенный кейс</div>
+      <h2>Фаза НИР для крупной B2B-платформы</h2>
+      <p>Для крупной B2B-тендерной SaaS-платформы (госинтеграции) выполнены: документ AS-IS (11 разделов, 13 диаграмм), два ТЗ по ГОСТ/ISO (≈150 прослеживаемых требований) и рекомендация по стеку — в сжатые сроки. <em>(Детали под NDA.)</em></p>
+      <div class="stats">
+        <div class="stat"><div class="n">~97 500</div><div class="l">файлов кода</div></div>
+        <div class="stat"><div class="n">130</div><div class="l">модулей</div></div>
+        <div class="stat"><div class="n">55</div><div class="l">типов процедур</div></div>
+        <div class="stat"><div class="n">~160</div><div class="l">white-label клиентов</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ЗАДЕЛ (план развития): самостоятельная линейка «Данные и аналитика», с прицелом на ML / Data Science.
+     Когда оффер оформится — раскомментировать и заполнить секцию ниже; для среднего и малого удобно как точка входа.
+<section class="section-soft" id="data-analytics">
+  <div class="wrap">
+    <div class="eyebrow">Данные и аналитика</div>
+    <h2>[TODO: заголовок оффера]</h2>
+    <p class="lead-narrow">[TODO: DWH · ETL/ELT · дашборды (Qlik / Power BI) · ML / Data Science]</p>
+    <div style="margin-top:18px"><a href="#cta" class="btn">[TODO: CTA]</a></div>
+  </div>
+</section>
+-->
+
+<section id="cta" class="final">
+  <div class="wrap">
+    <div class="box">
+      <h2>Не уверены, какой сегмент ваш?</h2>
+      <p class="lead-narrow" style="margin:0 auto">Начнём с бесплатной 30-минутной диагностики: оценим задачу и подскажем подходящий формат и набор этапов.</p>
+      <div style="margin-top:24px"><a href="mailto:bolat.ashimov@gmail.com" class="btn">Оставить заявку</a></div>
+      <div class="contacts">
+        <span>✉️ bolat.ashimov@gmail.com</span>
+        <span>📞 +7 747 781 4225</span>
+        <span>🌐 t.me/BoulatKZ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="y"></span> Цифровая трансформация · НИР и разработка по ГОСТ/ISO.</div>
+    <div>Казахстан · котировки в тенге</div>
+  </div>
+</footer>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
